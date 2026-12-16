@@ -1,0 +1,14 @@
+[project]
+name = "ideogram-hello"
+version = "0.1.0"
+description = "Text-to-image with Ideogram 4.6 dev (FP8 weights)."
+readme = "README.md"
+# Upper bound: torch wheels lag behind new Python releases.
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "ideogram-4-6",
+    "pillow>=12.3,<13",
+]
+
+[tool.uv.sources]
+ideogram-4-6 = { git = "https://github.com/ideogram-oss/ideogram4.6" }
