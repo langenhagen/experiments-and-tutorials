@@ -1,0 +1,18 @@
+[project]
+name = "fontmimic-hello"
+version = "0.1.0"
+description = "Generate a TTF font from a reference text image with FontMimic."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fonttools>=4.60.0",
+    "numpy>=2.0.0",
+    "opencv-python-headless>=4.10.0",
+    "pillow>=11.0.0",
+    "pyyaml>=6.0.0",
+    "torch>=2.6.0",
+    "torchvision>=0.21.0",
+]
+
+[project.scripts]
+fontmimic-hello = "main:main"
