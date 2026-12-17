@@ -1,0 +1,8 @@
+time uv run python text2img.py --prompt 'the text "You Believe Doubt
+You Believe Data
+You Believe Nothing
+Lasts" in a bold font that has Hairline serifs, tight kerning, and a weight that thins from bold to brittle, pure black font on white background, left-aligned' \
+-w 1536 \
+-h 1024 \
+-r 10 \
+-o believe.png
