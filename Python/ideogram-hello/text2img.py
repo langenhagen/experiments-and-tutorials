@@ -7,6 +7,7 @@ Usage
     time uv run python text2img.py
     time uv run python text2img.py --prompt "a sign that says HELLO" --seed 42
     time uv run python text2img.py --prompt "a sign that says HELLO" -r 4 -o hello.png
+    uv run python text2img.py --prompt "a sign that says HELLO" --dry-run
 
 The first run downloads about 21 GB from Hugging Face (gated, see README).
 The model has no --steps or --guidance: the sampler preset fixes 12 steps and
@@ -52,23 +53,27 @@ def main() -> None:
         "--help", action="help", help="Show this help message and exit."
     )
     parser.add_argument(
-        "--prompt", default=DEFAULT_PROMPT, help="Text describing the image."
+        "-p",
+        "--prompt",
+        default=DEFAULT_PROMPT,
+        help="Text describing the image.",
     )
     parser.add_argument(
         "-w",
         "--width",
         type=int,
-        default=1024,
+        default=512,
         help="Width in pixels (multiple of 16).",
     )
     parser.add_argument(
         "-h",
         "--height",
         type=int,
-        default=1024,
+        default=512,
         help="Height in pixels (multiple of 16).",
     )
     parser.add_argument(
+        "-s",
         "--seed",
         type=int,
         default=None,
@@ -82,7 +87,10 @@ def main() -> None:
         help="Number of images to render, each with its own seed.",
     )
     parser.add_argument(
-        "--weights-repo", default=WEIGHTS_REPO, help="HF repo id or local directory."
+        "-m",
+        "--weights-repo",
+        default=WEIGHTS_REPO,
+        help="HF repo id or local directory.",
     )
     parser.add_argument(
         "-o",
@@ -90,9 +98,28 @@ def main() -> None:
         default="text2img.png",
         help="Output file name. Each image gets a YYYYMMDDHHMMSS- prefix.",
     )
+    parser.add_argument(
+        "-d",
+        "--dry-run",
+        action="store_true",
+        help="Show prompt, size, seeds and output names without loading the model.",
+    )
     args = parser.parse_args()
 
-    # Import late so that --help stays fast.
+    if args.dry_run:
+        output = Path(args.output)
+        print(f"weights: {args.weights_repo}")
+        print(f"size: {args.width}x{args.height}")
+        print(f"prompt:\n{args.prompt}")
+        for repetition in range(args.repetitions):
+            seed = "random" if args.seed is None else args.seed + repetition
+            print(
+                f"[{repetition + 1}/{args.repetitions}] seed: {seed}, "
+                f"image: YYYYMMDDHHMMSS-{output.name}"
+            )
+        return
+
+    # Import late so that --help and --dry-run stay fast.
     import torch
     from ideogram4 import PRESETS_4_6, Ideogram4_6Pipeline, Ideogram4_6PipelineConfig
 

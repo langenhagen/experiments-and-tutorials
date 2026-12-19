@@ -26,13 +26,11 @@ revenue):
 
 ```bash
 uv run python text2img.py --help
+uv run python text2img.py --prompt "a sign that says HELLO" --dry-run   # cheap pre-check
 
-time uv run python text2img.py
+time uv run python text2img.py                                          # use a default prompt
 time uv run python text2img.py --prompt "a sign that says HELLO" --seed 42 --width 1344 --height 768
 ```
-
-There is no `--steps` or `--guidance`: the only sampler preset
-(`V4_6_TURBO_12`) fixes 12 steps without classifier-free guidance.
 
 ## Hardware
 
