@@ -29,6 +29,12 @@ Expected files:
 - `vendor/font_generator/resolved_config.yaml`
 - `vendor/style_encoder/epoch_0070.pt`
 
+Also clone the upstream FontMimic code into `vendor/FontMimic`:
+```sh
+git clone --depth 1 https://github.com/HCRJKF2/FontMimic.git FontMimic
+```
+
+
 ## Usage
 
 ```bash
