@@ -1,0 +1,16 @@
+[project]
+name = "kev-hello"
+version = "0.1.0"
+description = "Ask Kev which of 10 colors fits a prompt and print them sorted by percent"
+readme = "README.md"
+# Kev and the torch wheels need Python 3.12 or 3.13.
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "kev[serve]",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+kev = { git = "https://github.com/jaredpalmer/kev" }
